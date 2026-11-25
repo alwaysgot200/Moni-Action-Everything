@@ -1,0 +1,16 @@
+{
+  "locale": "zh-CN",
+  "clipboard": "invoice 2026\nreport",
+  "options": {
+    "source": "clipboard",
+    "launch_app": true,
+    "multi_line": "and"
+  },
+  "expect": {
+    "ok": true,
+    "data": {
+      "query": "invoice 2026 report",
+      "reused": false
+    }
+  }
+}

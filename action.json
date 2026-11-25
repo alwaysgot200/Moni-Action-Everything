@@ -1,0 +1,91 @@
+{
+  "schema": "moni-action-v2",
+  "id": "1294f3dfea054c949b14f9b57e477560",
+  "version": "1.0.6",
+  "display": { "key": "action.name" },
+  "type": "script",
+  "engine": { "name": "lua", "version": "5.4" },
+  "entry": "main.lua",
+  "setup": { "entry": "setup.lua", "label": { "key": "setup.label" } },
+  "ui": { "icon": "search" },
+  "compat": {
+    "platforms": ["windows"],
+    "arch": ["x86_64"],
+    "host": ">=1.0.19 <2.0.0"
+  },
+  "applies_to": [],
+  "permissions": [
+    "process.spawn:everything",
+    "clipboard.read",
+    "screen.capture",
+    "ocr.run",
+    "ui.form",
+    "notify"
+  ],
+  "programs": [
+    {
+      "id": "everything",
+      "bundled": "bin/everything.exe",
+      "candidates": [
+        "%ProgramFiles%/Everything/Everything.exe",
+        "%ProgramFiles(x86)%/Everything/Everything.exe",
+        "%LOCALAPPDATA%/Programs/Everything/Everything.exe"
+      ]
+    }
+  ],
+  "settings": {
+    "pages": [
+      { "id": "search", "label_key": "settings.page.search" },
+      { "id": "about", "label_key": "settings.page.about", "type": "about" }
+    ]
+  },
+  "options": {
+    "source": {
+      "type": "enum",
+      "values": ["clipboard", "ocr", "manual"],
+      "default": "clipboard",
+      "page": "search",
+      "label_key": "opt.source",
+      "help_key": "opt.source.help"
+    },
+    "launch_app": {
+      "type": "boolean",
+      "default": true,
+      "page": "search",
+      "label_key": "opt.launch_app",
+      "help_key": "opt.launch_app.help"
+    },
+    "multi_line": {
+      "type": "enum",
+      "values": ["and", "or", "first"],
+      "default": "and",
+      "page": "search",
+      "label_key": "opt.multi_line",
+      "help_key": "opt.multi_line.help"
+    },
+    "match_path": {
+      "type": "boolean",
+      "default": false,
+      "page": "search",
+      "label_key": "opt.match_path"
+    },
+    "match_case": {
+      "type": "boolean",
+      "default": false,
+      "page": "search",
+      "label_key": "opt.match_case"
+    },
+    "whole_word": {
+      "type": "boolean",
+      "default": false,
+      "page": "search",
+      "label_key": "opt.whole_word"
+    },
+    "regex": {
+      "type": "boolean",
+      "default": false,
+      "page": "search",
+      "label_key": "opt.regex"
+    }
+  }
+}
