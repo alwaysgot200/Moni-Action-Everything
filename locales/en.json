@@ -26,5 +26,6 @@
   "error.launch_timeout": "Timed out starting Everything",
   "error.search_failed": "Failed to run the Everything search",
   "done.reused": "Sent to the running Everything",
-  "done.launched": "Started Everything and searched"
+  "done.launched": "Started Everything and searched",
+  "done.opened": "Opened Everything"
 }

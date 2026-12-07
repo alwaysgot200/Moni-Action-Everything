@@ -114,6 +114,10 @@ local function build_args(query)
   -- （无窗口、无索引）。随包副本放在数据目录里，Everything 见到同目录的
   -- Everything.ini 就自动进入便携模式，索引/配置本来就落在 exe 旁。
   local args = {}
+  if query == "" then
+    -- 没有关键词：不传 -search，只把 Everything 主窗口带到前台（空界面）。
+    return args
+  end
   if ctx.options.match_path == true then
     table.insert(args, "-matchpath")
   end
@@ -144,14 +148,9 @@ function run(_ctx)
     raw = from_clipboard()
   end
 
-  local lines = clean_lines(raw)
-  if #lines == 0 then
-    fail("A101_NO_TEXT", "error.empty")
-  end
-  local query = build_query(lines)
-  if query == "" then
-    fail("A101_NO_TEXT", "error.empty")
-  end
+  -- 没有文字也照常打开 Everything：空关键词只激活窗口，不把「剪贴板没字」当失败
+  -- （否则用户看到的就是「点了没反应」）。
+  local query = build_query(clean_lines(raw))
 
   -- 只启动一次：Everything 1.4 有单实例握手，若先起一个空实例再起搜索实例，
   -- 两个进程会互相转发并双双退出（实测 exit 0、无窗口）。
@@ -172,6 +171,10 @@ function run(_ctx)
     }, 0)
   end
 
-  ctx.notify(ctx.t(reused and "done.reused" or "done.launched"))
+  if query == "" then
+    ctx.notify(ctx.t("done.opened"))
+  else
+    ctx.notify(ctx.t(reused and "done.reused" or "done.launched"))
+  end
   return { ok = true, query = query, reused = reused }
 end

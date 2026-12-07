@@ -26,5 +26,6 @@
   "error.launch_timeout": "Everything 启动超时",
   "error.search_failed": "调用 Everything 搜索失败",
   "done.reused": "已交给运行中的 Everything",
-  "done.launched": "已启动 Everything 并搜索"
+  "done.launched": "已启动 Everything 并搜索",
+  "done.opened": "已打开 Everything"
 }
