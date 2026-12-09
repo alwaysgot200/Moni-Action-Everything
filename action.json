@@ -1,13 +1,13 @@
 {
   "schema": "moni-action-v2",
   "id": "1294f3dfea054c949b14f9b57e477560",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "display": { "key": "action.name" },
   "type": "script",
   "engine": { "name": "lua", "version": "5.4" },
   "entry": "main.lua",
   "setup": { "entry": "setup.lua", "label": { "key": "setup.label" } },
-  "ui": { "icon": "search" },
+  "ui": { "icon": "search", "icon_file": "icons/icon.png" },
   "compat": {
     "platforms": ["windows"],
     "arch": ["x86_64"],
